@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestra Historia — Para Siempre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Partículas de luz cálida de fondo -->
+  <canvas id="fireflies-canvas" aria-hidden="true"></canvas>
+
+  <!-- Portada íntima -->
+  <header class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-content">
+      <span class="hero-eyebrow">17 de Enero · Nuestro Journal</span>
+      <h1 class="hero-title">Cada luz, cada recuerdo,<br /><em>siempre tú y yo</em></h1>
+      <p class="hero-subtitle">
+        Todo empezó el 17 de Enero. Reuní algunos de nuestros momentos favoritos bajo estas luces, para recordar todo lo que hemos vivido y lo que apenas está por comenzar.
+      </p>
+      <a href="#mural" class="btn-warm">Ver nuestro mural ✨</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Cuadro / Mural con guirnalda de luces y fotos Instax Mini -->
+    <section id="mural" class="section-mural">
+      <div class="section-header">
+        <span class="section-tag">70 Recuerdos</span>
+        <h2>Nuestro Cuadro de Luces</h2>
+        <p>Haz clic en cualquier foto para verla de cerca.</p>
+      </div>
+
+      <div class="frame-board">
+        <div class="frame-inner" id="garland-container">
+          <!-- Las tiras de guirnalda, bombillos y fotos se generan dinámicamente en app.js -->
+        </div>
+      </div>
+
+      <div class="mural-actions" id="mural-actions">
+        <button id="toggle-all-btn" class="btn-outline" type="button">Mostrar todas las fotos (70)</button>
+      </div>
+    </section>
+
+    <!-- Banda sonora (Spotify) -->
+    <section id="musica" class="section-block">
+      <div class="section-header">
+        <span class="section-tag">Banda Sonora</span>
+        <h2>Nuestra Playlist</h2>
+        <p>Las canciones que acompañan este momento.</p>
+      </div>
+
+      <div class="glass-card music-card">
+        <div id="spotify-container" class="spotify-embed-wrap">
+          <!-- Se llena desde app.js cuando agregues tu link de Spotify -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Videos (espacio listo para cuando los edite) -->
+    <section id="videos" class="section-block">
+      <div class="section-header">
+        <span class="section-tag">En Movimiento</span>
+        <h2>Nuestros Videos</h2>
+        <p>Momentos especiales que pronto estarán aquí editados.</p>
+      </div>
+
+      <div id="videos-grid" class="videos-grid">
+        <!-- Se llena desde app.js -->
+      </div>
+    </section>
+
+    <!-- Detrás de cámaras: anécdotas y problemas guardando el secreto -->
+    <section id="detras-de-camaras" class="section-block">
+      <div class="section-header">
+        <span class="section-tag">Diario Secreto</span>
+        <h2>Detrás de Cámaras</h2>
+        <p>Los pequeños sustos y enredos intentando que no sospecharas nada.</p>
+      </div>
+
+      <div id="backstage-timeline" class="backstage-timeline">
+        <!-- Se llena desde app.js -->
+      </div>
+    </section>
+
+    <!-- Gran cierre: Fecha de la boda -->
+    <section id="boda" class="section-proposal">
+      <div class="proposal-glow" aria-hidden="true"></div>
+      <div class="proposal-card glass-card">
+        <span class="section-tag">Del 17 de Enero al Para Siempre</span>
+        <h2 class="proposal-question">¿Nos vemos el <em>17 de Abril</em> entonces?</h2>
+        <p class="proposal-sub">
+          Todo empezó un 17 de Enero, y de todas las historias del mundo, la mía favorita es la que estoy escribiendo contigo.
+        </p>
+
+        <div class="countdown" id="countdown" aria-label="Cuenta regresiva al 17 de abril">
+          <div class="cd-item"><span id="cd-days">--</span><small>Días</small></div>
+          <div class="cd-item"><span id="cd-hours">--</span><small>Horas</small></div>
+          <div class="cd-item"><span id="cd-mins">--</span><small>Min</small></div>
+          <div class="cd-item"><span id="cd-secs">--</span><small>Seg</small></div>
+        </div>
+
+        <button id="yes-btn" class="btn-warm btn-large" type="button">
+          Sí, para siempre 💍
+        </button>
+        <p id="yes-message" class="yes-message" hidden>
+          ✨ 17 de Abril — Nuestra historia apenas comienza. Te amo infinito. ✨
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Hecho con todo mi amor para ti</p>
+  </footer>
+
+  <!-- Lightbox para ver foto en grande -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Vista ampliada de recuerdo">
+    <button id="lb-close" class="lb-close" type="button" aria-label="Cerrar">&times;</button>
+    <button id="lb-prev" class="lb-nav lb-prev" type="button" aria-label="Anterior">&#10094;</button>
+    <div class="lb-polaroid">
+      <img id="lb-img" src="" alt="Recuerdo" />
+      <p id="lb-caption" class="lb-caption"></p>
+      <span id="lb-counter" class="lb-counter"></span>
+    </div>
+    <button id="lb-next" class="lb-nav lb-next" type="button" aria-label="Siguiente">&#10095;</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
