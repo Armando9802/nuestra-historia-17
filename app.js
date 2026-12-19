@@ -305,14 +305,62 @@ function renderBackstage() {
 }
 renderBackstage();
 
+// El Gran Día — Galería de 146 fotos de la Pedida de Mano
+const PEDIDA_PHOTOS = Array.from({ length: 146 }, (_, i) => ({
+  src: `assets/pedida/pedida_${String(i + 1).padStart(3, "0")}.jpg`,
+  caption: `Nuestra Pedida de Mano · Recuerdo #${i + 1}`
+}));
+
+const pedidaGrid = document.getElementById("pedida-grid");
+const togglePedidaBtn = document.getElementById("toggle-pedida-btn");
+let showAllPedida = false;
+const INITIAL_PEDIDA = 12;
+
+function renderPedidaGallery() {
+  if (!pedidaGrid) return;
+  pedidaGrid.innerHTML = "";
+  const list = showAllPedida ? PEDIDA_PHOTOS : PEDIDA_PHOTOS.slice(0, INITIAL_PEDIDA);
+
+  list.forEach((photo, idx) => {
+    const item = document.createElement("div");
+    item.className = "pedida-item";
+    item.setAttribute("tabindex", "0");
+    item.innerHTML = `<img src="${photo.src}" alt="${photo.caption}" loading="lazy" />`;
+    item.addEventListener("click", () => openLightbox(idx, PEDIDA_PHOTOS));
+    item.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openLightbox(idx, PEDIDA_PHOTOS);
+      }
+    });
+    pedidaGrid.appendChild(item);
+  });
+
+  if (togglePedidaBtn) {
+    togglePedidaBtn.textContent = showAllPedida
+      ? "Mostrar solo las primeras 12 fotos"
+      : `Ver todas las fotos de la pedida (${PEDIDA_PHOTOS.length})`;
+  }
+}
+
+if (togglePedidaBtn) {
+  togglePedidaBtn.addEventListener("click", () => {
+    showAllPedida = !showAllPedida;
+    renderPedidaGallery();
+  });
+}
+renderPedidaGallery();
+
 // Lightbox
 const lightbox = document.getElementById("lightbox");
 const lbImg = document.getElementById("lb-img");
 const lbCaption = document.getElementById("lb-caption");
 const lbCounter = document.getElementById("lb-counter");
+let activeLightboxList = PHOTOS;
 let currentLbIndex = 0;
 
-function openLightbox(index) {
+function openLightbox(index, list = PHOTOS) {
+  activeLightboxList = list;
   currentLbIndex = index;
   updateLightbox();
   lightbox.hidden = false;
@@ -325,19 +373,19 @@ function closeLightbox() {
 }
 
 function updateLightbox() {
-  const p = PHOTOS[currentLbIndex];
+  const p = activeLightboxList[currentLbIndex];
   lbImg.src = p.src;
   lbCaption.textContent = p.caption;
-  lbCounter.textContent = `${currentLbIndex + 1} / ${PHOTOS.length}`;
+  lbCounter.textContent = `${currentLbIndex + 1} / ${activeLightboxList.length}`;
 }
 
 document.getElementById("lb-close").addEventListener("click", closeLightbox);
 document.getElementById("lb-prev").addEventListener("click", () => {
-  currentLbIndex = (currentLbIndex - 1 + PHOTOS.length) % PHOTOS.length;
+  currentLbIndex = (currentLbIndex - 1 + activeLightboxList.length) % activeLightboxList.length;
   updateLightbox();
 });
 document.getElementById("lb-next").addEventListener("click", () => {
-  currentLbIndex = (currentLbIndex + 1) % PHOTOS.length;
+  currentLbIndex = (currentLbIndex + 1) % activeLightboxList.length;
   updateLightbox();
 });
 lightbox.addEventListener("click", (e) => {
